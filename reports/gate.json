@@ -1,0 +1,78 @@
+{
+  "criteria_version": "1",
+  "verdict": "GO",
+  "skipped_count": 0,
+  "failed_count": 0,
+  "checks": [
+    {
+      "name": "minimum_r2",
+      "status": "pass",
+      "detail": {
+        "value": 0.893807767570831,
+        "minimum": 0.8
+      }
+    },
+    {
+      "name": "minimum_neg_mae",
+      "status": "pass",
+      "detail": {
+        "value": -46.276018724760775,
+        "minimum": -65.0
+      }
+    },
+    {
+      "name": "baseline_regression",
+      "status": "pass",
+      "detail": {
+        "metric": "rmse",
+        "value": 71.59136992253963,
+        "maximum": 77.3186795163428
+      }
+    },
+    {
+      "name": "slice_workingday_working_day",
+      "status": "pass",
+      "detail": {
+        "n": 2961,
+        "rmse": 71.86376269144571,
+        "maximum": 130.0
+      }
+    },
+    {
+      "name": "slice_workingday_non_working_day",
+      "status": "pass",
+      "detail": {
+        "n": 1415,
+        "rmse": 71.0179858629476,
+        "maximum": 130.0
+      }
+    },
+    {
+      "name": "slice_hour_commute_hours",
+      "status": "pass",
+      "detail": {
+        "n": 1095,
+        "rmse": 108.11843845813488,
+        "maximum": 130.0
+      }
+    },
+    {
+      "name": "slice_hour_other_hours",
+      "status": "pass",
+      "detail": {
+        "n": 3281,
+        "rmse": 54.17163305776958,
+        "maximum": 130.0
+      }
+    }
+  ],
+  "input_hashes": {
+    "params.yaml": "9a3778d596c18b9c6adc8fa25d1c8e684d5d75c5f2b467a43a159d3820f5f339",
+    "metrics/metrics.json": "8cab71abd07def0c76a1e00944802d60bbb283ed8e192b3c590789eabfabb0e3",
+    "metrics/slices.json": "9e122e58dd3658d0886fc916db25568c3c3e355e322d58f1d7aaf0567309fb59",
+    "metrics/baseline.json": "5d2fc3fa1544482ad78cb2e5c90d954ee0c5dbb26f270dc38b790fbe26914b3d",
+    "models/model.joblib": "213cf4add6da4e0ae9310b55fd2a98b7bb9c725130937495850702ad63221653",
+    "models/run.json": "65709b4af3ed8309cc44d404f3c65c5800cd0362311ddd377939846b44376462"
+  },
+  "run_id": "ced62dfa8eab49739734458534363498"
+}

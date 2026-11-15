@@ -7,18 +7,22 @@ stages:
       hash: md5
       md5: bcbdba906e4a9964cfafed8b14549a62
       size: 944753
+    - path: reports/validation.json
+      hash: md5
+      md5: ae9f13034fa4f7da16aa77aea8e7772c
+      size: 56
     - path: src/mlops_project/pipeline.py
       hash: md5
-      md5: 336a9e2349dc033a28cfe13f2790fc8f
-      size: 787
+      md5: 16c98d5e919f5f5d231cbabb2c158bc1
+      size: 908
     - path: src/mlops_project/preparation.py
       hash: md5
-      md5: 1ded2b5a789fdf4bcae7b6090ec4af21
-      size: 1321
+      md5: 5b7d4cbe76078ef4d45b435739b0c2ba
+      size: 1238
     - path: uv.lock
       hash: md5
-      md5: b9eaaae0b480825e6944280310b10339
-      size: 734334
+      md5: 29e623dce1aa77de8b71b19fd7a49247
+      size: 737675
     params:
       params.yaml:
         prepare:
@@ -49,20 +53,24 @@ stages:
       size: 562439
     - path: src/mlops_project/pipeline.py
       hash: md5
-      md5: 336a9e2349dc033a28cfe13f2790fc8f
-      size: 787
+      md5: 16c98d5e919f5f5d231cbabb2c158bc1
+      size: 908
     - path: src/mlops_project/provenance.py
       hash: md5
       md5: 6615b3fd93b555740153d11d609fd65c
       size: 1134
+    - path: src/mlops_project/schemas.py
+      hash: md5
+      md5: afac467c35dfa0ba78ba15b20822141b
+      size: 1031
     - path: src/mlops_project/training.py
       hash: md5
-      md5: e5e353b07367e2a88b7df3ea864c9971
-      size: 1388
+      md5: 37cba96761f77cdb59aac98c25f7fee7
+      size: 1458
     - path: uv.lock
       hash: md5
-      md5: b9eaaae0b480825e6944280310b10339
-      size: 734334
+      md5: 29e623dce1aa77de8b71b19fd7a49247
+      size: 737675
     params:
       params.yaml:
         prepare.test_start: '2012-07-01'
@@ -78,7 +86,7 @@ stages:
       size: 76630497
     - path: models/run.json
       hash: md5
-      md5: edd8ce6796e9d70f7f91d6b1649b216e
+      md5: b189b31cf021f362dc8169700e1898b8
       size: 341
   evaluate:
     cmd: uv run python -m mlops_project.pipeline evaluate
@@ -93,22 +101,154 @@ stages:
       size: 76630497
     - path: models/run.json
       hash: md5
-      md5: edd8ce6796e9d70f7f91d6b1649b216e
+      md5: b189b31cf021f362dc8169700e1898b8
       size: 341
     - path: src/mlops_project/evaluation.py
       hash: md5
-      md5: c5c942a11a1c54c93f4d3871ae0f48c7
-      size: 1224
+      md5: 1cb723af0334f9558efa8c6ab8bd1fab
+      size: 1596
     - path: src/mlops_project/pipeline.py
       hash: md5
-      md5: 336a9e2349dc033a28cfe13f2790fc8f
-      size: 787
+      md5: 16c98d5e919f5f5d231cbabb2c158bc1
+      size: 908
+    - path: src/mlops_project/schemas.py
+      hash: md5
+      md5: afac467c35dfa0ba78ba15b20822141b
+      size: 1031
+    - path: src/mlops_project/slices.py
+      hash: md5
+      md5: 85005bac6bcd4dee9146e4cec7f0b2a1
+      size: 1344
     - path: uv.lock
       hash: md5
-      md5: b9eaaae0b480825e6944280310b10339
-      size: 734334
+      md5: 29e623dce1aa77de8b71b19fd7a49247
+      size: 737675
+    params:
+      params.yaml:
+        slices:
+          workingday:
+            column: workingday
+            groups:
+              working_day:
+              - 1
+              non_working_day:
+              - 0
+          hour:
+            column: hr
+            groups:
+              commute_hours:
+              - 7
+              - 8
+              - 9
+              - 16
+              - 17
+              - 18
+              other_hours:
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 10
+              - 11
+              - 12
+              - 13
+              - 14
+              - 15
+              - 19
+              - 20
+              - 21
+              - 22
+              - 23
     outs:
     - path: metrics/metrics.json
       hash: md5
       md5: 7c96a09db278260367a2ab34595814ab
       size: 88
+    - path: metrics/slices.json
+      hash: md5
+      md5: 9c9311fa929d799bbbc09fc4ee020465
+      size: 1093
+  validate:
+    cmd: uv run python -m mlops_project.pipeline validate
+    deps:
+    - path: data/hour.csv
+      hash: md5
+      md5: bcbdba906e4a9964cfafed8b14549a62
+      size: 944753
+    - path: src/mlops_project/pipeline.py
+      hash: md5
+      md5: 16c98d5e919f5f5d231cbabb2c158bc1
+      size: 908
+    - path: src/mlops_project/schemas.py
+      hash: md5
+      md5: afac467c35dfa0ba78ba15b20822141b
+      size: 1031
+    - path: src/mlops_project/validation.py
+      hash: md5
+      md5: de1fe322d44d1a67177f17bbeb2f12e0
+      size: 778
+    - path: uv.lock
+      hash: md5
+      md5: 29e623dce1aa77de8b71b19fd7a49247
+      size: 737675
+    outs:
+    - path: reports/validation.json
+      hash: md5
+      md5: ae9f13034fa4f7da16aa77aea8e7772c
+      size: 56
+  gate:
+    cmd: uv run python -m mlops_project.pipeline gate
+    deps:
+    - path: metrics/baseline.json
+      hash: md5
+      md5: 7968f0bd0b46515fabc5f299f3941545
+      size: 239
+    - path: metrics/metrics.json
+      hash: md5
+      md5: 7c96a09db278260367a2ab34595814ab
+      size: 88
+    - path: metrics/slices.json
+      hash: md5
+      md5: 9c9311fa929d799bbbc09fc4ee020465
+      size: 1093
+    - path: models/model.joblib
+      hash: md5
+      md5: 44c756e87778cde23024f05618b40901
+      size: 76630497
+    - path: models/run.json
+      hash: md5
+      md5: b189b31cf021f362dc8169700e1898b8
+      size: 341
+    - path: src/mlops_project/gate.py
+      hash: md5
+      md5: e2255d155fa86b4ad4adfef4463ae98d
+      size: 4745
+    - path: src/mlops_project/pipeline.py
+      hash: md5
+      md5: 16c98d5e919f5f5d231cbabb2c158bc1
+      size: 908
+    - path: uv.lock
+      hash: md5
+      md5: 29e623dce1aa77de8b71b19fd7a49247
+      size: 737675
+    params:
+      params.yaml:
+        acceptance:
+          criteria_version: '1'
+          minimum_scores:
+            r2: 0.8
+            neg_mae: -65.0
+          regression:
+            primary_metric: rmse
+            max_increase_fraction: 0.08
+          slices:
+            min_support: 100
+            max_rmse: 130.0
+    outs:
+    - path: reports/gate.json
+      hash: md5
+      md5: f10728df2c2d8f2363bbd70e96fd354e
+      size: 1996

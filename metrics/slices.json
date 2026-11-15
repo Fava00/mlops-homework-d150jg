@@ -1,0 +1,49 @@
+{
+  "slices": [
+    {
+      "axis": "workingday",
+      "group": "working_day",
+      "n": 2961,
+      "target_min": 1.0,
+      "target_max": 977.0,
+      "target_std": 227.0725547587906,
+      "mae": 45.28077407234324,
+      "rmse": 71.86376269144571
+    },
+    {
+      "axis": "workingday",
+      "group": "non_working_day",
+      "n": 1415,
+      "target_min": 1.0,
+      "target_max": 783.0,
+      "target_std": 201.9389232264817,
+      "mae": 48.3586472871695,
+      "rmse": 71.0179858629476
+    },
+    {
+      "axis": "hour",
+      "group": "commute_hours",
+      "n": 1095,
+      "target_min": 6.0,
+      "target_max": 977.0,
+      "target_std": 241.0624952997062,
+      "mae": 81.26515258485789,
+      "rmse": 108.11843845813488
+    },
+    {
+      "axis": "hour",
+      "group": "other_hours",
+      "n": 3281,
+      "target_min": 1.0,
+      "target_max": 776.0,
+      "target_std": 168.5895828809521,
+      "mae": 34.59875521460951,
+      "rmse": 54.17163305776958
+    }
+  ],
+  "group_gap": {
+    "axis": "workingday",
+    "metric": "mae",
+    "absolute_gap": 3.077873214826255
+  }
+}
