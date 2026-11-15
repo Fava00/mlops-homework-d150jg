@@ -15,7 +15,6 @@ def chronological_split(frame: pd.DataFrame, test_start: str):
         ['dteday', 'hr'], kind='stable'
     )
     before = ordered['dteday'] < pd.Timestamp(test_start)
-    # An explicit feature list excludes identifiers, dates, and target components.
     columns = FEATURES + ['cnt']
     train, test = ordered.loc[before, columns], ordered.loc[~before, columns]
     if train.empty or test.empty:

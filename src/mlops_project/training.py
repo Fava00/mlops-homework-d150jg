@@ -10,6 +10,7 @@ from sklearn.ensemble import RandomForestRegressor
 import yaml
 
 from .provenance import connect, data_identity, git_commit
+from .schemas import ModelInput
 
 
 def train():
@@ -17,6 +18,7 @@ def train():
     identity = data_identity()
     frame = pd.read_csv('data/processed/train.csv')
     x, y = frame.drop(columns='cnt'), frame['cnt']
+    ModelInput.validate(x, lazy=True)
     model = RandomForestRegressor(**params['train'], n_jobs=1)
     connect()
     with mlflow.start_run(run_name='random-forest') as run:

@@ -5,3 +5,25 @@ train:
   max_depth: 16
   min_samples_leaf: 1
   random_state: 42
+slices:
+  workingday:
+    column: workingday
+    groups:
+      working_day: [1]
+      non_working_day: [0]
+  hour:
+    column: hr
+    groups:
+      commute_hours: [7, 8, 9, 16, 17, 18]
+      other_hours: [0, 1, 2, 3, 4, 5, 6, 10, 11, 12, 13, 14, 15, 19, 20, 21, 22, 23]
+acceptance:
+  criteria_version: '1'
+  minimum_scores:
+    r2: 0.80
+    neg_mae: -65.0
+  regression:
+    primary_metric: rmse
+    max_increase_fraction: 0.08
+  slices:
+    min_support: 100
+    max_rmse: 130.0

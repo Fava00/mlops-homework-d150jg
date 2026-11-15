@@ -6,6 +6,9 @@ import joblib
 import mlflow
 import pandas as pd
 from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
+import yaml
+from .schemas import ModelInput
+from .slices import calculate_slices
 
 
 def regression_metrics(actual, predicted):
@@ -19,9 +22,12 @@ def regression_metrics(actual, predicted):
 def evaluate():
     frame = pd.read_csv('data/processed/test.csv')
     model = joblib.load('models/model.joblib')
-    metrics = regression_metrics(frame['cnt'], model.predict(frame.drop(columns='cnt')))
+    features = ModelInput.validate(frame.drop(columns='cnt'), lazy=True)
+    predictions = model.predict(features)
+    metrics = regression_metrics(frame['cnt'], predictions)
+    definitions = yaml.safe_load(Path('params.yaml').read_text())['slices']
+    slices = calculate_slices(frame, predictions, definitions)
     run = json.loads(Path('models/run.json').read_text())
-    # Use the server recorded by training, even if the current .env changed.
     mlflow.set_tracking_uri(run['tracking_uri'])
     with mlflow.start_run(run_id=run['run_id']):
         mlflow.log_metrics(metrics)
@@ -29,5 +35,8 @@ def evaluate():
     Path('metrics').mkdir(exist_ok=True)
     Path('metrics/metrics.json').write_text(
         json.dumps(metrics, indent=2) + '\n', encoding='utf-8', newline='\n'
+    )
+    Path('metrics/slices.json').write_text(
+        json.dumps(slices, indent=2, allow_nan=False) + '\n', encoding='utf-8', newline='\n'
     )
     print(json.dumps(metrics, indent=2))

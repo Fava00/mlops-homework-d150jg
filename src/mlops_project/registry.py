@@ -8,6 +8,7 @@ import mlflow
 from mlflow.tracking import MlflowClient
 
 from .provenance import connect
+from .gate import require_go
 
 
 def runs_for_data(client, experiment_id, md5):
@@ -47,8 +48,8 @@ def register(client, run_id, name, alias):
     for tag in ('git_commit', 'dvc_md5', 'data_remote_uri', 'data_endpoint'):
         if not run.data.tags.get(tag):
             raise ValueError(f'Run is missing provenance tag: {tag}')
+    require_go(run_id)
     version = mlflow.register_model(f'runs:/{run_id}/model', name)
-    # Check persisted metadata before moving the public alias.
     version = client.get_model_version(name, version.version)
     if version.run_id != run_id:
         raise ValueError('Registered model version does not link to the requested run')

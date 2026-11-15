@@ -6,13 +6,6 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "scikit-learn>=1.8.0",
-    # UPPER BOUND, deliberate. With `>=2.0.0` alone, Week 1's stale lock
-    # re-resolved to pandas 3.0.5 on a fresh clone while Weeks 2-5 sat at
-    # 2.3.3, and any future `uv lock` would have carried the rest of the
-    # course across a major version one week at a time. The pinned baseline
-    # (LR F1 0.5785 / accuracy 0.7344) is unaffected by 3.x -- measured both
-    # ways on data/diabetes.csv -- so this is skew protection, not a bug fix.
-    # Lift it for every week at once, after re-measuring the pins.
     "pandas>=2.0.0,<3",
     "python-dotenv>=1.0.0",
     "pandas-stubs~=2.3.3",
@@ -20,6 +13,7 @@ dependencies = [
     "mlflow==3.13.0",
     "pyyaml>=6.0",
     "joblib>=1.4.0",
+    "pandera[pandas]>=0.36.0",
 ]
 
 [dependency-groups]

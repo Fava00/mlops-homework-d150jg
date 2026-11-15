@@ -1,8 +1,20 @@
 stages:
+  validate:
+    cmd: uv run python -m mlops_project.pipeline validate
+    deps:
+      - data/hour.csv
+      - src/mlops_project/schemas.py
+      - src/mlops_project/validation.py
+      - src/mlops_project/pipeline.py
+      - uv.lock
+    outs:
+      - reports/validation.json:
+          cache: false
   prepare:
     cmd: uv run python -m mlops_project.pipeline prepare
     deps:
       - data/hour.csv
+      - reports/validation.json
       - src/mlops_project/preparation.py
       - src/mlops_project/pipeline.py
       - uv.lock
@@ -18,6 +30,7 @@ stages:
       - data/hour.csv
       - .dvc/config
       - src/mlops_project/training.py
+      - src/mlops_project/schemas.py
       - src/mlops_project/provenance.py
       - src/mlops_project/pipeline.py
       - uv.lock
@@ -34,8 +47,30 @@ stages:
       - models/model.joblib
       - models/run.json
       - src/mlops_project/evaluation.py
+      - src/mlops_project/schemas.py
+      - src/mlops_project/slices.py
       - src/mlops_project/pipeline.py
       - uv.lock
+    params:
+      - slices
     metrics:
       - metrics/metrics.json:
+          cache: false
+      - metrics/slices.json:
+          cache: false
+  gate:
+    cmd: uv run python -m mlops_project.pipeline gate
+    deps:
+      - metrics/metrics.json
+      - metrics/slices.json
+      - metrics/baseline.json
+      - models/model.joblib
+      - models/run.json
+      - src/mlops_project/gate.py
+      - src/mlops_project/pipeline.py
+      - uv.lock
+    params:
+      - acceptance
+    outs:
+      - reports/gate.json:
           cache: false
