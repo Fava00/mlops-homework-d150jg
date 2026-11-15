@@ -126,3 +126,42 @@ The Compose project is given an explicit name, bike-demand-hw1. Run docker compo
 For dvc commands, set AWS_ACCESS_KEY_ID from SILO_ACCESS_KEY, and AWS_SECRET_ACCESS_KEY from SILO_SECRET_KEY in the git-ignored .env, then run uv run dvc push or uv run dvc pull. See [docs/hw1.md](docs/hw1.md) for the full set of PowerShell commands and verification output. No credentials are stored in .dvc/config.
 
 If you change SILO_API_PORT, update the local DVC endpoint via uv run dvc remote modify --local silo endpointurl http://127.0.0.1:<port>. If you change MLFLOW_PORT, update MLFLOW_TRACKING_URI in .env accordingly. The default committed endpoint is port 5510.
+
+## Homework 2 (HW2): Validation and Evaluation Gates
+
+The DVC pipeline includes two verification steps:
+
+- The `validate` step checks incoming data against an ingestion contract before the preparation stage. The results of this check are saved to the `reports/validation.json` file.
+- The `gate` step compares aggregated metrics, sliced ​​metrics, and the established "champion" baseline against the values ​​defined in `params.yaml`. The results are stored in the `reports/gate.json` file.
+
+Run the pipeline and check the results using the following commands:
+
+```powershell
+uv run dvc repro
+uv run dvc repro
+Get-Content reports/gate.json
+```
+
+In a Bash environment, use the `cat reports/gate.json` command to display the results. During the second execution—since the inputs have not changed—the system will skip every step.
+
+Run the data-gate demonstration:
+
+```powershell
+uv run python -m mlops_project.demo_data_gate
+```
+
+Run the model-gate demonstration:
+
+```powershell
+uv run python -m mlops_project.demo_model_gate
+```
+
+The model demonstration temporarily modifies a hyperparameter, verifies that the system rejects the inferior model, and then restores the original parameters. To run this, project services must be available, and the process must be in the "GO" (enabled) initial state.
+
+Update the recorded "champion" baseline based on the `staging` registration alias:
+
+```powershell
+uv run python -m mlops_project.baseline
+```
+
+Slicing definitions and acceptance criteria can be found in the `params.yaml` file. For details regarding metrics, the rationale behind threshold settings, demonstration output, and constraints, please refer to the [docs/hw2.md](docs/hw2.md) document.

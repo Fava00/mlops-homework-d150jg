@@ -1,7 +1,7 @@
 from pandera.typing import Series
 import pandera.pandas as pa
 
-
+# Predictor columnbs allowed only, this prevents the target from reaching the model.
 class ModelInput(pa.DataFrameModel):
     season: Series[int] = pa.Field(ge=1, le=4)
     yr: Series[int] = pa.Field(ge=0, le=1)
