@@ -21,8 +21,8 @@ stages:
       size: 1238
     - path: uv.lock
       hash: md5
-      md5: 29e623dce1aa77de8b71b19fd7a49247
-      size: 737675
+      md5: 91330bfacb4f286a68e97a46e5097679
+      size: 960573
     params:
       params.yaml:
         prepare:
@@ -51,6 +51,10 @@ stages:
       hash: md5
       md5: 12bd3061cb5f4b50404614168bd7a86e
       size: 562439
+    - path: src/mlops_project/parameters.py
+      hash: md5
+      md5: c606a74b3c9d6e7dbc6dd4128cca8dec
+      size: 1227
     - path: src/mlops_project/pipeline.py
       hash: md5
       md5: 16c98d5e919f5f5d231cbabb2c158bc1
@@ -61,16 +65,16 @@ stages:
       size: 1134
     - path: src/mlops_project/schemas.py
       hash: md5
-      md5: afac467c35dfa0ba78ba15b20822141b
-      size: 1031
+      md5: 5cb79cd9d4c13daca55fcc02da45d2d1
+      size: 1114
     - path: src/mlops_project/training.py
       hash: md5
-      md5: 37cba96761f77cdb59aac98c25f7fee7
-      size: 1458
+      md5: 99e43aee73b7044be7c1da615181f303
+      size: 1728
     - path: uv.lock
       hash: md5
-      md5: 29e623dce1aa77de8b71b19fd7a49247
-      size: 737675
+      md5: 91330bfacb4f286a68e97a46e5097679
+      size: 960573
     params:
       params.yaml:
         prepare.test_start: '2012-07-01'
@@ -86,8 +90,8 @@ stages:
       size: 76630497
     - path: models/run.json
       hash: md5
-      md5: b189b31cf021f362dc8169700e1898b8
-      size: 341
+      md5: 7797af75ea7eea06790a8c64df610b97
+      size: 648
   evaluate:
     cmd: uv run python -m mlops_project.pipeline evaluate
     deps:
@@ -101,8 +105,8 @@ stages:
       size: 76630497
     - path: models/run.json
       hash: md5
-      md5: b189b31cf021f362dc8169700e1898b8
-      size: 341
+      md5: 7797af75ea7eea06790a8c64df610b97
+      size: 648
     - path: src/mlops_project/evaluation.py
       hash: md5
       md5: 1cb723af0334f9558efa8c6ab8bd1fab
@@ -113,16 +117,16 @@ stages:
       size: 908
     - path: src/mlops_project/schemas.py
       hash: md5
-      md5: afac467c35dfa0ba78ba15b20822141b
-      size: 1031
+      md5: 5cb79cd9d4c13daca55fcc02da45d2d1
+      size: 1114
     - path: src/mlops_project/slices.py
       hash: md5
       md5: 85005bac6bcd4dee9146e4cec7f0b2a1
       size: 1344
     - path: uv.lock
       hash: md5
-      md5: 29e623dce1aa77de8b71b19fd7a49247
-      size: 737675
+      md5: 91330bfacb4f286a68e97a46e5097679
+      size: 960573
     params:
       params.yaml:
         slices:
@@ -184,16 +188,16 @@ stages:
       size: 908
     - path: src/mlops_project/schemas.py
       hash: md5
-      md5: afac467c35dfa0ba78ba15b20822141b
-      size: 1031
+      md5: 5cb79cd9d4c13daca55fcc02da45d2d1
+      size: 1114
     - path: src/mlops_project/validation.py
       hash: md5
       md5: de1fe322d44d1a67177f17bbeb2f12e0
       size: 778
     - path: uv.lock
       hash: md5
-      md5: 29e623dce1aa77de8b71b19fd7a49247
-      size: 737675
+      md5: 91330bfacb4f286a68e97a46e5097679
+      size: 960573
     outs:
     - path: reports/validation.json
       hash: md5
@@ -220,8 +224,8 @@ stages:
       size: 76630497
     - path: models/run.json
       hash: md5
-      md5: b189b31cf021f362dc8169700e1898b8
-      size: 341
+      md5: 7797af75ea7eea06790a8c64df610b97
+      size: 648
     - path: src/mlops_project/gate.py
       hash: md5
       md5: e2255d155fa86b4ad4adfef4463ae98d
@@ -232,8 +236,8 @@ stages:
       size: 908
     - path: uv.lock
       hash: md5
-      md5: 29e623dce1aa77de8b71b19fd7a49247
-      size: 737675
+      md5: 91330bfacb4f286a68e97a46e5097679
+      size: 960573
     params:
       params.yaml:
         acceptance:
@@ -250,5 +254,5 @@ stages:
     outs:
     - path: reports/gate.json
       hash: md5
-      md5: f10728df2c2d8f2363bbd70e96fd354e
+      md5: 724a76628f45ffd5f208963898bb3a9e
       size: 1996
