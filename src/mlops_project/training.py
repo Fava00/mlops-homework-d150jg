@@ -7,14 +7,15 @@ import mlflow
 import mlflow.sklearn
 import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
-import yaml
 
+from .parameters import read_parameters, verify_expected_parameters
 from .provenance import connect, data_identity, git_commit
 from .schemas import ModelInput
 
 
 def train():
-    params = yaml.safe_load(Path('params.yaml').read_text())
+    params, configuration = read_parameters()
+    verify_expected_parameters(configuration)
     identity = data_identity()
     frame = pd.read_csv('data/processed/train.csv')
     x, y = frame.drop(columns='cnt'), frame['cnt']
@@ -23,6 +24,8 @@ def train():
     connect()
     with mlflow.start_run(run_name='random-forest') as run:
         mlflow.set_tags({**identity, 'git_commit': git_commit(), 'task': 'hourly-bike-demand'})
+        mlflow.set_tags({'configuration': configuration['configuration'],
+                         'params_sha256': configuration['sha256']})
         mlflow.log_params(params['train'])
         mlflow.log_param('test_start', params['prepare']['test_start'])
         mlflow.log_param('train_rows', len(frame))
@@ -32,6 +35,7 @@ def train():
         joblib.dump(model, 'models/model.joblib')
         Path('models/run.json').write_text(json.dumps({
             'run_id': run.info.run_id, 'model_uri': info.model_uri,
-            'tracking_uri': mlflow.get_tracking_uri(), **identity,
+            'tracking_uri': mlflow.get_tracking_uri(),
+            'parameters': configuration, **identity,
         }, indent=2) + '\n')
         print(f'MLflow run: {run.info.run_id}')

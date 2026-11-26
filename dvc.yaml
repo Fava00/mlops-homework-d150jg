@@ -30,6 +30,7 @@ stages:
       - data/hour.csv
       - .dvc/config
       - src/mlops_project/training.py
+      - src/mlops_project/parameters.py
       - src/mlops_project/schemas.py
       - src/mlops_project/provenance.py
       - src/mlops_project/pipeline.py

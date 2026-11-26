@@ -13,3 +13,7 @@ __pycache__/
 /models/
 /data/processed/
 *.local.md
+.prefect/
+prefect.db
+*.db-wal
+*.db-shm
