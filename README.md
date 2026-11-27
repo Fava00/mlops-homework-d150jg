@@ -1,8 +1,10 @@
-# Bike Sharing Demand — MLOps HW1
+# Bike Sharing Demand — MLOps Project
 
 This project predicts the hourly Capital Bikeshare rentals (`cnt`) by using 
 calendar and weather features from the UCI Bike Sharing Dataset.
 HW1 adds DVC data versioning, a reproducible Random Forest pipeline, and MLflow tracking.
+
+For HW3 grading or a fresh installation with empty Docker volumes, start with the [HW3 quick start](#hw3-quick-start-from-a-fresh-clone).
 
 This repo is **separate from the course materials**. The course repo (lectures,
 labs, datasets, homework briefs) you read and do the labs in; *this* repo is your
@@ -13,13 +15,14 @@ own project, on your own dataset, and is what gets graded.
 ```
 pyproject.toml       project dependencies and configuration
 uv.lock              locked dependency versions
-compose.yaml         PostgreSQL, Silo and MLflow services
+compose.yaml         PostgreSQL, Silo, MLflow and Prefect services
 .env.example         configuration template without real credentials
 src/mlops_project/   preparation, training, evaluation, provenance and registry
 tests/               tests that run without the services or actual dataset
 data/hour.csv.dvc    DVC pointer to the dataset
 .dvc/config          DVC remote configuration without credentials
-dvc.yaml             prepare → train → evaluate
+dvc.yaml             validate → prepare → train → evaluate → gate
+flows.py, tasks.py   Prefect flow and tasks under src/mlops_project/
 dvc.lock             recorded pipeline dependency and output hashes
 params.yaml          temporal split and Random Forest hyperparameters
 data/                DVC dataset pointer; local restored CSV
@@ -31,7 +34,7 @@ metrics/metrics.json evaluation metrics tracked in Git
 The generic template baseline remains in `src/main.py`; the commands below
 run the HW1 Random Forest pipeline.
 
-## Quick start
+## HW1 and HW2 quick start with populated Silo
 
 Install Git, uv, and Docker with Docker Compose support. The project uses
 Python 3.12 or later. Run the following commands from the repository root.
@@ -120,6 +123,7 @@ Copy .env.example to .env and replace the Silo and PostgreSQL credential placeho
 | Silo S3 API | 5510 | http://localhost:5510 |
 | Silo console | 5511 | http://localhost:5511 |
 | PostgreSQL | 5532 | localhost:5532 |
+| Prefect | 5520 | http://127.0.0.1:5520 |
 
 The Compose project is given an explicit name, bike-demand-hw1. Run docker compose down to stop it, and keep the data and experiments stored in the volumes. docker compose down -v will destroy the storage volumes, including all the DVC objects and MLflow runs.
 
@@ -165,3 +169,34 @@ uv run python -m mlops_project.baseline
 ```
 
 Slicing definitions and acceptance criteria can be found in the `params.yaml` file. For details regarding metrics, the rationale behind threshold settings, demonstration output, and constraints, please refer to the [docs/hw2.md](docs/hw2.md) document.
+
+## HW3 quick start from a fresh clone
+
+Run these commands from the repository root with Git, `uv`, and Docker Compose installed. The tests can run with the project services stopped.
+
+```text
+uv sync --locked --all-groups
+uv run --frozen pytest -q
+```
+
+Create `.env` once per checkout using `Copy-Item .env.example .env` in PowerShell or `cp .env.example .env` in Bash. Set `SILO_ACCESS_KEY`, `SILO_SECRET_KEY`, and `POSTGRES_PASSWORD` to your own unique values for a new local stack. Use unquoted letters and digits, a Silo access key of at least 3 characters, and a Silo secret of at least 8 characters. When reusing existing Docker volumes, use the credentials already configured for them. The default `PREFECT_API_URL` is `http://127.0.0.1:5520/api`. Keep the `/api` suffix and update the URL if you change `PREFECT_PORT`.
+
+```text
+docker compose up -d --wait
+uv run --frozen python -m mlops_project.bootstrap_data
+uv run --frozen python -m mlops_project.flows manual
+```
+
+The data setup command obtains `hour.csv` from the public UCI archive, removes the same three columns as in HW1, and verifies the result against `data/hour.csv.dvc`. It needs internet access and uses the local MLflow, Silo, and Prefect services for the subsequent flow. The archived dataset download needs no account or shared classroom credentials. See the [UCI Bike Sharing Dataset](https://archive.ics.uci.edu/dataset/275/bike-sharing-dataset).
+
+Open the Prefect UI at `http://127.0.0.1:5520` for task logs and run history. View `reports/gate.json` for the quality verdict. A manual run records whether `params.yaml` has staged or unstaged changes. To apply the scheduled configuration check in the foreground, run `uv run --frozen python -m mlops_project.flows scheduled`.
+
+Create and serve the deployment from the repository root:
+
+```text
+uv run --frozen python -m mlops_project.flows serve
+```
+
+The command registers `bike-demand-training/weekly-retrain` for Mondays at 08:00 Europe/Budapest time and waits for scheduled runs. Keep the terminal open while it serves. Use `serve --cron "* * * * *"` for a short schedule test. Registration is opt-in with `--publish` and requires a current GO verdict. Stop the serving process with Ctrl+C, then use `docker compose stop` to stop the services and preserve the volumes.
+
+The reproduction steps, actual run evidence, and design decisions are in [docs/hw3.md](docs/hw3.md).
